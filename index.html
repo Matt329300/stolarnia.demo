@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stolarstwo Hubert Kamiński — stolarnia i skład drewna, Grodzisk Mazowiecki</title>
+<meta name="description" content="Stolarstwo Hubert Kamiński, ul. Żyrardowska 1B, Grodzisk Mazowiecki. Meble na wymiar, kuchnie, szafy, schody oraz skład drewna: boazeria, tralki, podłogi, szalówki, styropian, wełna. Tel. 605 262 103.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     THEME — ciemny, warsztatowy klimat z miedziano-drewnianym akcentem
+     ============================================================ */
+  :root {
+    --color-primary: #c69453;      /* akcent drewna / CTA */
+    --color-primary-dark: #a97a3f;
+    --color-accent: #c69453;
+    --color-bg: #22211f;           /* tło główne */
+    --color-bg-alt: #1a1917;       /* tło sekcji naprzemiennych */
+    --color-card: #2b2a27;
+    --color-text: #ffffff;
+    --color-text-muted: #b5b0a8;
+    --color-border: rgba(255,255,255,0.09);
+    --font-heading: 'Montserrat', 'Segoe UI', sans-serif;
+    --font-body: 'Montserrat', 'Segoe UI', sans-serif;
+    --radius: 0px;
+    --max-width: 1200px;
+    --section-padding: 6.5rem 1.5rem;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+  body {
+    font-family: var(--font-body);
+    color: var(--color-text);
+    background: var(--color-bg);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  h1, h2, h3, h4 { font-family: var(--font-heading); line-height: 1.15; text-transform: uppercase; font-weight: 800; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  .container { max-width: var(--max-width); margin: 0 auto; padding: 0 1.5rem; }
+
+  .btn {
+    display: inline-block;
+    padding: 1rem 2.1rem;
+    border-radius: var(--radius);
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    cursor: pointer;
+    border: 2px solid transparent;
+  }
+  .btn-primary { background: var(--color-primary); color: #fff; }
+  .btn-primary:hover { background: var(--color-primary-dark); }
+  .btn-outline { background: transparent; border-color: #fff; color: #fff; }
+  .btn-outline:hover { background: #fff; color: var(--color-bg); }
+
+  .section-heading { text-align: center; max-width: 720px; margin: 0 auto 3.5rem; }
+  .section-heading .eyebrow {
+    display: inline-block;
+    color: var(--color-primary);
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    margin-bottom: 0.9rem;
+  }
+  .section-heading .eyebrow::before,
+  .section-heading .eyebrow::after {
+    content: ""; display: inline-block; width: 28px; height: 2px;
+    background: var(--color-primary); vertical-align: middle; margin: 0 0.8rem;
+  }
+  .section-heading h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); margin-bottom: 1rem; }
+  .section-heading p { color: var(--color-text-muted); }
+
+  /* ---------- Header ---------- */
+  header.site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: transparent;
+    transition: background 0.3s ease, box-shadow 0.3s ease;
+  }
+  header.site-header.scrolled { background: rgba(26,25,23,0.97); box-shadow: 0 2px 20px rgba(0,0,0,0.4); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 1.5rem; max-width: var(--max-width); margin: 0 auto;
+  }
+  .logo { display: flex; align-items: center; gap: 0.7rem; font-family: var(--font-heading); }
+  .logo svg { width: 38px; height: 38px; flex: none; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .logo-text strong { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.04em; color: #fff; }
+  .logo-text small { font-size: 0.62rem; letter-spacing: 0.32em; color: var(--color-primary); text-transform: uppercase; margin-top: 0.3rem; font-weight: 600; }
+  nav.main-nav ul { list-style: none; display: flex; gap: 2.2rem; }
+  nav.main-nav a {
+    font-weight: 600; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #fff;
+    transition: color 0.2s;
+  }
+  nav.main-nav a:hover { color: var(--color-primary); }
+  .nav-cta { display: flex; align-items: center; gap: 1rem; }
+  .nav-toggle { display: none; background: none; border: none; font-size: 1.7rem; cursor: pointer; color: #fff; }
+
+  @media (max-width: 960px) {
+    nav.main-nav { display: none; }
+    nav.main-nav.open {
+      display: block; position: absolute; top: 100%; left: 0; right: 0;
+      background: var(--color-bg-alt); border-bottom: 2px solid var(--color-primary);
+    }
+    nav.main-nav.open ul { flex-direction: column; padding: 1.5rem; gap: 1.2rem; }
+    .nav-toggle { display: block; }
+    .nav-cta .btn { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; min-height: 100vh; display: flex; align-items: center; color: #fff;
+    background: linear-gradient(90deg, rgba(20,19,17,0.85) 0%, rgba(20,19,17,0.55) 55%, rgba(20,19,17,0.25) 100%),
+                url('https://images.unsplash.com/photo-1679797850019-3d0d8659a695?w=1920&q=75&auto=format') center/cover no-repeat;
+  }
+  .hero-inner { max-width: var(--max-width); width: 100%; margin: 0 auto; padding: 7rem 1.5rem 4rem; }
+  .hero .eyebrow { color: var(--color-primary); font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8rem; margin-bottom: 1.2rem; display: block; }
+  .hero h1 { font-size: clamp(2.6rem, 7.5vw, 5.6rem); margin-bottom: 1.4rem; max-width: 900px; }
+  .hero h1 span { color: var(--color-primary); }
+  .hero p.tagline { font-size: 1.05rem; margin-bottom: 2.4rem; max-width: 560px; color: #e4e0d9; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  /* ---------- Feature strip ---------- */
+  .features { background: var(--color-bg-alt); padding: 0 1.5rem; }
+  .feature-grid {
+    max-width: var(--max-width); margin: 0 auto;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+  }
+  .feature { padding: 2.8rem 1.8rem; text-align: center; border-right: 1px solid var(--color-border); }
+  .feature:last-child { border-right: 0; }
+  .feature svg { width: 46px; height: 46px; stroke: var(--color-primary); margin: 0 auto 1rem; }
+  .feature h3 { font-size: 0.95rem; margin-bottom: 0.5rem; letter-spacing: 0.04em; }
+  .feature p { color: var(--color-text-muted); font-size: 0.85rem; }
+  @media (max-width: 900px) {
+    .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    .feature:nth-child(2) { border-right: 0; }
+    .feature:nth-child(-n+2) { border-bottom: 1px solid var(--color-border); }
+  }
+  @media (max-width: 520px) {
+    .feature-grid { grid-template-columns: 1fr; }
+    .feature { border-right: 0; border-bottom: 1px solid var(--color-border); }
+  }
+
+  /* ---------- About ---------- */
+  section.about { padding: var(--section-padding); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5rem; align-items: center; }
+  .about-media { position: relative; }
+  .about-media img { width: 100%; height: 520px; object-fit: cover; }
+  .about-media::before {
+    content: ""; position: absolute; inset: -18px auto auto -18px; width: 55%; height: 60%;
+    border: 3px solid var(--color-primary); z-index: -1;
+  }
+  .about-badge {
+    position: absolute; right: -20px; bottom: 30px; background: var(--color-primary); color: #fff;
+    padding: 1.4rem 1.6rem; text-align: center; max-width: 190px;
+  }
+  .about-badge strong { display: block; font-size: 2.2rem; font-weight: 800; line-height: 1; }
+  .about-badge span { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 600; }
+  .about-text .eyebrow { color: var(--color-primary); font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; font-size: 0.78rem; }
+  .about-text h2 { font-size: clamp(2rem, 3.8vw, 3rem); margin: 0.8rem 0 1.4rem; }
+  .about-text p { color: var(--color-text-muted); margin-bottom: 1.1rem; }
+  .check-list { list-style: none; margin: 1.6rem 0 2.2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem 1.5rem; }
+  .check-list li { position: relative; padding-left: 1.7rem; font-weight: 600; font-size: 0.9rem; }
+  .check-list li::before { content: "✓"; position: absolute; left: 0; color: var(--color-primary); font-weight: 800; }
+  @media (max-width: 900px) {
+    .about-grid { grid-template-columns: 1fr; gap: 3.5rem; }
+    .about-media img { height: 380px; }
+    .about-badge { right: 12px; }
+  }
+  @media (max-width: 520px) { .check-list { grid-template-columns: 1fr; } }
+
+  /* ---------- Offer / skład drewna ---------- */
+  section.offer { padding: var(--section-padding); background: var(--color-bg-alt); }
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.6rem; }
+  .offer-card {
+    background: var(--color-card); border-radius: var(--radius); overflow: hidden;
+    display: flex; flex-direction: column; transition: transform 0.25s ease;
+  }
+  .offer-card:hover { transform: translateY(-6px); }
+  .offer-card .img-wrap { overflow: hidden; }
+  .offer-card img { height: 210px; object-fit: cover; width: 100%; transition: transform 0.5s ease; }
+  .offer-card:hover img { transform: scale(1.06); }
+  .offer-card .card-body { padding: 1.6rem 1.5rem 1.8rem; flex: 1; display: flex; flex-direction: column; border-bottom: 3px solid transparent; transition: border-color 0.25s; }
+  .offer-card:hover .card-body { border-bottom-color: var(--color-primary); }
+  .offer-card .tag { color: var(--color-primary); font-weight: 700; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; margin-bottom: 0.5rem; }
+  .offer-card h3 { font-size: 1.1rem; margin-bottom: 0.6rem; letter-spacing: 0.02em; }
+  .offer-card p { color: var(--color-text-muted); font-size: 0.88rem; flex: 1; }
+  .offer-note { text-align: center; margin-top: 3rem; color: var(--color-text-muted); }
+  .offer-note a { color: var(--color-primary); font-weight: 700; }
+
+  /* ---------- Services (karty-zdjęcia) ---------- */
+  section.services { padding: var(--section-padding); }
+  .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+  .service {
+    position: relative; height: 380px; overflow: hidden; display: flex; align-items: flex-end;
+  }
+  .service img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+  .service::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 35%, rgba(15,14,12,0.92) 100%); transition: background 0.3s; }
+  .service:hover img { transform: scale(1.07); }
+  .service:hover::after { background: linear-gradient(180deg, rgba(198,148,83,0.25) 0%, rgba(15,14,12,0.95) 100%); }
+  .service-body { position: relative; z-index: 1; padding: 1.8rem; }
+  .service-body .num { color: var(--color-primary); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.15em; }
+  .service-body h3 { font-size: 1.3rem; margin: 0.3rem 0 0.5rem; }
+  .service-body p { color: #d6d1c9; font-size: 0.86rem; }
+  @media (max-width: 960px) { .service-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 600px) { .service-grid { grid-template-columns: 1fr; } .service { height: 320px; } }
+
+  /* ---------- Counter band ---------- */
+  .band {
+    position: relative; padding: 6rem 1.5rem; text-align: center;
+    background: linear-gradient(rgba(20,19,17,0.82), rgba(20,19,17,0.82)),
+                url('https://images.unsplash.com/photo-1634672652995-ee7525bce595?w=1920&q=70&auto=format') center/cover fixed;
+  }
+  .band h2 { font-size: clamp(1.9rem, 4.5vw, 3.4rem); max-width: 900px; margin: 0 auto 3.5rem; }
+  .band h2 span { color: var(--color-primary); }
+  .counters { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .counter strong { display: block; font-size: clamp(2.2rem, 4vw, 3.2rem); font-weight: 800; color: var(--color-primary); line-height: 1.1; }
+  .counter span { font-size: 0.78rem; letter-spacing: 0.15em; text-transform: uppercase; font-weight: 600; color: #e4e0d9; }
+  @media (max-width: 760px) { .counters { grid-template-columns: repeat(2, 1fr); row-gap: 2.5rem; } .band { background-attachment: scroll; } }
+
+  /* ---------- Reviews ---------- */
+  section.reviews { padding: var(--section-padding); background: var(--color-bg-alt); }
+  .rating-badges { display: flex; justify-content: center; gap: 4rem; flex-wrap: wrap; margin-bottom: 3.5rem; }
+  .rating-badge { text-align: center; }
+  .rating-badge .score { font-size: 2.4rem; font-weight: 800; color: var(--color-primary); }
+  .rating-badge .stars { color: var(--color-accent); font-size: 1.2rem; letter-spacing: 0.1em; margin: 0.1rem 0; }
+  .rating-badge .source { color: var(--color-text-muted); font-size: 0.85rem; }
+  /* Karuzela opinii */
+  .review-slider { position: relative; max-width: 860px; margin: 0 auto; padding: 0 4.5rem; }
+  .review-viewport { overflow: hidden; }
+  .review-track { display: flex; transition: transform 0.55s cubic-bezier(.4,0,.2,1); }
+  .testimonial {
+    flex: 0 0 100%; text-align: center; padding: 1rem 3rem; position: relative;
+  }
+  .testimonial::before { content: "“"; display: block; font-size: 5rem; color: var(--color-primary); font-family: Georgia, serif; line-height: 0.6; margin-bottom: 1.2rem; }
+  .testimonial p.quote { color: #e4e0d9; font-size: clamp(1.05rem, 2vw, 1.3rem); line-height: 1.7; margin-bottom: 1.6rem; }
+  .testimonial .author { font-weight: 700; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.15em; }
+  .testimonial .author small { display: block; color: var(--color-text-muted); font-weight: 500; text-transform: none; letter-spacing: 0; margin-top: 0.3rem; }
+  .slider-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; display: grid; place-items: center;
+    background: none; border: 0; cursor: pointer; color: var(--color-text-muted);
+    transition: color 0.2s, transform 0.2s;
+  }
+  .slider-arrow svg { width: 30px; height: 30px; stroke: currentColor; fill: none; stroke-width: 1.4; }
+  .slider-arrow:hover { color: var(--color-primary); }
+  .slider-arrow.prev { left: 0; }
+  .slider-arrow.next { right: 0; }
+  .slider-arrow.prev:hover { transform: translate(-4px, -50%); }
+  .slider-arrow.next:hover { transform: translate(4px, -50%); }
+  .slider-arrow:focus-visible { outline: 1px solid var(--color-primary); outline-offset: 2px; }
+  @media (max-width: 600px) {
+    .review-slider { padding: 0 2.2rem; }
+    .testimonial { padding: 1rem 0.6rem; }
+    .slider-arrow { width: 32px; }
+    .slider-arrow svg { width: 22px; height: 22px; }
+  }
+  .reviews-cta { text-align: center; margin-top: 3rem; }
+
+  /* ---------- Contact ---------- */
+  section.contact {
+    padding: var(--section-padding);
+    background: linear-gradient(rgba(20,19,17,0.86), rgba(20,19,17,0.86)),
+                url('https://images.unsplash.com/photo-1634672652995-ee7525bce595?w=1920&q=70&auto=format') center/cover fixed;
+  }
+  @media (max-width: 760px) { section.contact { background-attachment: scroll; } }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3.5rem; align-items: stretch; }
+  .contact-details .eyebrow { color: var(--color-primary); font-weight: 700; letter-spacing: 0.25em; text-transform: uppercase; font-size: 0.78rem; }
+  .contact-details h2 { font-size: clamp(2rem, 3.6vw, 2.8rem); margin: 0.8rem 0 2rem; }
+  .contact-item { display: flex; gap: 1.1rem; margin-bottom: 1.6rem; align-items: flex-start; }
+  .contact-item .ico { flex: none; width: 50px; height: 50px; background: var(--color-primary); display: grid; place-items: center; }
+  .contact-item .ico svg { width: 22px; height: 22px; stroke: #fff; }
+  .contact-item h4 { font-size: 0.8rem; letter-spacing: 0.15em; color: var(--color-text-muted); margin-bottom: 0.2rem; font-weight: 700; }
+  .contact-item p, .contact-item a { font-size: 1.05rem; font-weight: 600; }
+  .contact-item a:hover { color: var(--color-primary); }
+  .contact-map iframe { width: 100%; height: 100%; min-height: 420px; border: 0; filter: grayscale(0.6) contrast(1.05); }
+  @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+  /* ---------- Footer ---------- */
+  footer.site-footer { background: #121110; color: #fff; padding: 4.5rem 1.5rem 2rem; border-top: 3px solid var(--color-primary); }
+  .footer-cols { max-width: var(--max-width); margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr; gap: 2.5rem; }
+  .footer-cols h4 { font-size: 0.95rem; margin-bottom: 1.2rem; letter-spacing: 0.08em; }
+  .footer-cols p, .footer-cols li { color: #a9a49c; font-size: 0.88rem; }
+  .footer-cols ul { list-style: none; display: grid; gap: 0.5rem; }
+  .footer-cols a:hover { color: var(--color-primary); }
+  .footer-cols .logo { margin-bottom: 1.2rem; }
+  .copyright { max-width: var(--max-width); margin: 3.5rem auto 0; padding-top: 1.6rem; border-top: 1px solid var(--color-border); text-align: center; color: #7d7870; font-size: 0.8rem; }
+  @media (max-width: 860px) { .footer-cols { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .footer-cols { grid-template-columns: 1fr; } }
+
+  .to-top {
+    position: fixed; right: 1.4rem; bottom: 1.4rem; width: 46px; height: 46px; background: var(--color-primary);
+    color: #fff; display: grid; place-items: center; font-size: 1.2rem; z-index: 90;
+    opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  }
+  .to-top.show { opacity: 1; pointer-events: auto; }
+
+  /* Animacja wejścia sekcji */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-inner">
+      <a href="#" class="logo" aria-label="Stolarstwo Hubert Kamiński — strona główna">
+        <svg viewBox="0 0 40 40" fill="none" stroke="#c69453" stroke-width="2.4" aria-hidden="true">
+          <path d="M5 30 L20 8 L35 30 Z"/><path d="M11 30 V22 M20 30 V16 M29 30 V22"/><path d="M3 34 H37"/>
+        </svg>
+        <span class="logo-text"><strong>KAMIŃSKI</strong><small>Stolarstwo</small></span>
+      </a>
+      <nav class="main-nav" id="mainNav">
+        <ul>
+          <li><a href="#o-nas">O nas</a></li>
+          <li><a href="#sklad">Skład drewna</a></li>
+          <li><a href="#uslugi">Usługi</a></li>
+          <li><a href="#opinie">Opinie</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </nav>
+      <div class="nav-cta">
+        <a href="tel:+48605262103" class="btn btn-primary">605 262 103</a>
+        <button class="nav-toggle" id="navToggle" aria-label="Otwórz menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <div class="hero-inner">
+      <span class="eyebrow">Grodzisk Mazowiecki · ul. Żyrardowska 1B</span>
+      <h1>Stolarnia <br>i <span>skład drewna</span></h1>
+      <p class="tagline">Meble na wymiar, schody i zabudowy wykonywane z dokładnością co do milimetra — oraz suche drewno, boazeria, tralki, podłogi, szalówki i materiały izolacyjne od ręki.</p>
+      <div class="hero-actions">
+        <a href="#sklad" class="btn btn-primary">Zobacz skład drewna</a>
+        <a href="tel:+48605262103" class="btn btn-outline">Zadzwoń: 605 262 103</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ATUTY ============ -->
+  <section class="features" aria-label="Nasze atuty">
+    <div class="feature-grid">
+      <div class="feature reveal">
+        <svg viewBox="0 0 48 48" fill="none" stroke-width="2"><rect x="6" y="14" width="36" height="8"/><rect x="6" y="26" width="36" height="8"/><path d="M10 18h4M10 30h4"/></svg>
+        <h3>Suche drewno</h3>
+        <p>Dobrze wysezonowany materiał, który nie pracuje po montażu.</p>
+      </div>
+      <div class="feature reveal">
+        <svg viewBox="0 0 48 48" fill="none" stroke-width="2"><path d="M8 40V12h32v28"/><path d="M8 24h32M24 12v28"/><circle cx="20" cy="18" r="1.3"/><circle cx="28" cy="18" r="1.3"/></svg>
+        <h3>Meble na wymiar</h3>
+        <p>Kuchnie, szafy, garderoby i schody dopasowane do wnętrza.</p>
+      </div>
+      <div class="feature reveal">
+        <svg viewBox="0 0 48 48" fill="none" stroke-width="2"><path d="M8 10h32v22H22l-8 7v-7H8z"/><path d="M15 19h18M15 25h12"/></svg>
+        <h3>Fachowe doradztwo</h3>
+        <p>Pomożemy dobrać materiał i rozwiązanie do Twojego projektu.</p>
+      </div>
+      <div class="feature reveal">
+        <svg viewBox="0 0 48 48" fill="none" stroke-width="2"><path d="M24 42s14-12 14-23a14 14 0 0 0-28 0c0 11 14 23 14 23z"/><circle cx="24" cy="19" r="5"/></svg>
+        <h3>Lokalnie</h3>
+        <p>Grodzisk Mazowiecki i całe województwo mazowieckie.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ O NAS ============ -->
+  <section class="about" id="o-nas">
+    <div class="container about-grid">
+      <div class="about-media reveal">
+        <img src="https://images.unsplash.com/photo-1678184096514-d28596346091?w=1000&q=75&auto=format" alt="Deski i tarcica w warsztacie stolarskim" loading="lazy">
+        <div class="about-badge"><strong>2×</strong><span>Złota Firma<br>2023 · 2024</span></div>
+      </div>
+      <div class="about-text reveal">
+        <span class="eyebrow">O nas</span>
+        <h2>Rzemiosło z Grodziska Mazowieckiego</h2>
+        <p>Stolarstwo Hubert Kamiński to lokalna stolarnia połączona ze składem drewna przy ul. Żyrardowskiej 1B. Wykonujemy meble i zabudowy na wymiar dla klientów z Grodziska Mazowieckiego i całego Mazowsza, a na miejscu sprzedajemy materiały do wykończenia i ocieplenia domu.</p>
+        <p>Klienci doceniają nas za solidne wykonanie, precyzję, terminowość i staranne wykończenie — a także za to, że na miejscu mogą liczyć na rzetelną radę i szeroki wybór materiałów.</p>
+        <ul class="check-list">
+          <li>Precyzja co do milimetra</li>
+          <li>Terminowa realizacja</li>
+          <li>Szeroki asortyment na miejscu</li>
+          <li>Uprzejma obsługa</li>
+        </ul>
+        <a href="#kontakt" class="btn btn-primary">Umów wycenę</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKŁAD DREWNA ============ -->
+  <section class="offer" id="sklad">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Skład drewna</span>
+        <h2>Materiały od ręki</h2>
+        <p>Wszystko, czego potrzebujesz do wykończenia wnętrz, budowy i ocieplenia — w jednym miejscu w Grodzisku Mazowieckim.</p>
+      </div>
+      <div class="card-grid">
+        <article class="offer-card reveal">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1585773818428-b50bebdc2344?w=600&q=70&auto=format" alt="Boazeria drewniana na ścianie" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">Wykończenie wnętrz</span>
+            <h3>Boazeria</h3>
+            <p>Drewniana boazeria ścienna i sufitowa — ciepłe, naturalne wykończenie domu, poddasza czy sauny.</p>
+          </div>
+        </article>
+        <article class="offer-card reveal">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1683491361682-2248dbd3fb92?w=600&q=70&auto=format" alt="Toczone tralki drewniane balustrady" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">Schody i balustrady</span>
+            <h3>Tralki</h3>
+            <p>Drewniane tralki do balustrad schodowych, balkonowych i tarasowych.</p>
+          </div>
+        </article>
+        <article class="offer-card reveal">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1573869908170-64b53a60d8da?w=600&q=70&auto=format" alt="Drewniana podłoga z desek" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">Podłogi</span>
+            <h3>Podłoga drewniana</h3>
+            <p>Deski podłogowe z suchego drewna — trwała, ciepła podłoga na lata.</p>
+          </div>
+        </article>
+        <article class="offer-card reveal">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1531824475211-72594993ce2a?w=600&q=70&auto=format" alt="Ściana wykończona szalówką" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">Elewacje</span>
+            <h3>Szalówki</h3>
+            <p>Deski elewacyjne do okładzin ścian zewnętrznych, budynków gospodarczych, altan i wiat.</p>
+          </div>
+        </article>
+        <article class="offer-card reveal">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1634672652995-ee7525bce595?w=600&q=70&auto=format" alt="Stos tarcicy w składzie drewna" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">Budowa</span>
+            <h3>Tarcica i drewno konstrukcyjne</h3>
+            <p>Deski, kantówki i łaty — suche drewno na więźby, konstrukcje i prace budowlane.</p>
+          </div>
+        </article>
+        <article class="offer-card reveal">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1762049213265-675d3e57fe5a?w=600&q=70&auto=format" alt="Płyty styropianowe" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">Izolacja</span>
+            <h3>Styropian</h3>
+            <p>Płyty styropianowe do ocieplenia ścian, podłóg i fundamentów.</p>
+          </div>
+        </article>
+        <article class="offer-card reveal">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1607400201889-565b1ee75f8e?w=600&q=70&auto=format" alt="Montaż wełny mineralnej na poddaszu" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">Izolacja</span>
+            <h3>Wełna mineralna</h3>
+            <p>Wełna do ocieplenia poddaszy, stropów i ścianek — izolacja cieplna i akustyczna.</p>
+          </div>
+        </article>
+        <article class="offer-card reveal">
+          <div class="img-wrap"><img src="https://images.unsplash.com/photo-1645651964715-d200ce0939cc?w=600&q=70&auto=format" alt="Akcesoria i narzędzia stolarskie" loading="lazy"></div>
+          <div class="card-body">
+            <span class="tag">Akcesoria</span>
+            <h3>Akcesoria meblowe</h3>
+            <p>Zawiasy, prowadnice szuflad i okucia — wszystko do montażu i naprawy mebli.</p>
+          </div>
+        </article>
+      </div>
+      <p class="offer-note reveal">Pytaj o dostępność i ceny: <a href="tel:+48605262103">605 262 103</a></p>
+    </div>
+  </section>
+
+  <!-- ============ USŁUGI STOLARSKIE ============ -->
+  <section class="services" id="uslugi">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Usługi stolarskie</span>
+        <h2>Wykonujemy na wymiar</h2>
+        <p>Od projektu po montaż — meble i elementy drewniane dopasowane dokładnie do Twojego wnętrza.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service reveal">
+          <img src="https://images.unsplash.com/photo-1512916194211-3f2b7f5f7de3?w=800&q=70&auto=format" alt="Kuchnia z drewnianymi frontami" loading="lazy">
+          <div class="service-body"><span class="num">01</span><h3>Kuchnie</h3><p>Klasyczne, tradycyjne i nowoczesne zabudowy kuchenne.</p></div>
+        </article>
+        <article class="service reveal">
+          <img src="https://images.unsplash.com/photo-1672137233327-37b0c1049e77?w=800&q=70&auto=format" alt="Garderoba na wymiar" loading="lazy">
+          <div class="service-body"><span class="num">02</span><h3>Szafy i garderoby</h3><p>Szafy wnękowe, garderoby oraz szafki łazienkowe.</p></div>
+        </article>
+        <article class="service reveal">
+          <img src="https://images.unsplash.com/photo-1591638212063-c2f69701a931?w=800&q=70&auto=format" alt="Drewniane schody" loading="lazy">
+          <div class="service-body"><span class="num">03</span><h3>Schody i drzwi</h3><p>Drewniane schody z balustradami oraz drzwi wewnętrzne.</p></div>
+        </article>
+        <article class="service reveal">
+          <img src="https://images.unsplash.com/photo-1659930087003-2d64e33181f7?w=800&q=70&auto=format" alt="Stolarz odmierza deskę" loading="lazy">
+          <div class="service-body"><span class="num">04</span><h3>Meble na wymiar</h3><p>Stoły, biurka, półki, zabudowy salonu i biura.</p></div>
+        </article>
+        <article class="service reveal">
+          <img src="https://images.unsplash.com/photo-1716904519810-349244919824?w=800&q=70&auto=format" alt="Drewniany taras" loading="lazy">
+          <div class="service-body"><span class="num">05</span><h3>Tarasy i altany</h3><p>Tarasy, werandy i altany ogrodowe z drewna.</p></div>
+        </article>
+        <article class="service reveal">
+          <img src="https://images.unsplash.com/photo-1779031242515-205111711b23?w=800&q=70&auto=format" alt="Renowacja drewnianego mebla" loading="lazy">
+          <div class="service-body"><span class="num">06</span><h3>Renowacja</h3><p>Odnawianie mebli antycznych i stylowych.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PASEK Z LICZBAMI ============ -->
+  <section class="band" aria-label="Firma w liczbach">
+    <h2 class="reveal">Drewno, któremu <span>możesz zaufać</span></h2>
+    <div class="counters reveal">
+      <div class="counter"><strong>4,1/5</strong><span>Ocena w Google</span></div>
+      <div class="counter"><strong>16</strong><span>Opinii klientów</span></div>
+      <div class="counter"><strong>2×</strong><span>Złota Firma</span></div>
+      <div class="counter"><strong>8</strong><span>Grup materiałów</span></div>
+    </div>
+  </section>
+
+  <!-- ============ OPINIE ============
+       Uwaga: treść opinii to omówienie recenzji z Google (wg zlotafirma.pl).
+       Najlepiej wkleić tu oryginalne treści z wizytówki Google. -->
+  <section class="reviews" id="opinie">
+    <div class="container">
+      <div class="section-heading reveal">
+        <span class="eyebrow">Opinie klientów</span>
+        <h2>Co mówią klienci</h2>
+      </div>
+      <div class="rating-badges reveal">
+        <div class="rating-badge">
+          <div class="score">4,1/5</div>
+          <div class="stars">★★★★☆</div>
+          <div class="source">16 opinii Google</div>
+        </div>
+        <div class="rating-badge">
+          <div class="score">2023 · 2024</div>
+          <div class="stars">★★★★★</div>
+          <div class="source">Wyróżnienie Złota Firma</div>
+        </div>
+      </div>
+      <div class="review-slider reveal" id="reviewSlider" aria-roledescription="karuzela" aria-label="Opinie klientów">
+        <button class="slider-arrow prev" aria-label="Poprzednia opinia"><svg viewBox="0 0 24 24"><path d="M15 4 7 12l8 8"/></svg></button>
+        <div class="review-viewport">
+        <div class="review-track">
+        <div class="testimonial">
+          <p class="quote">Solidna firma, fachowe doradztwo i duży wybór — wszystko dostałem na miejscu. Przy większym zamówieniu trzeba było poczekać kilka dni.</p>
+          <div class="author">Bartłomiej S.<small>Opinia Google</small></div>
+        </div>
+        <div class="testimonial">
+          <p class="quote">Miła obsługa, terminowo i w dobrej jakości. Drewno suche, ceny przeciętne.</p>
+          <div class="author">Beata S.<small>Opinia Google</small></div>
+        </div>
+        <div class="testimonial">
+          <p class="quote">Polecam — fachowe doradztwo, szybka i profesjonalna realizacja, dobry kontakt.</p>
+          <div class="author">Anna C.<small>Opinia Google</small></div>
+        </div>
+        </div>
+        </div>
+        <button class="slider-arrow next" aria-label="Następna opinia"><svg viewBox="0 0 24 24"><path d="m9 4 8 8-8 8"/></svg></button>      </div>
+    </div>
+  </section>
+
+  <!-- ============ KONTAKT ============ -->
+  <section class="contact" id="kontakt">
+    <div class="container contact-grid">
+      <div class="contact-details reveal">
+        <span class="eyebrow">Kontakt</span>
+        <h2>Zapraszamy do stolarni</h2>
+        <div class="contact-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M12 22s8-7 8-13a8 8 0 0 0-16 0c0 6 8 13 8 13z"/><circle cx="12" cy="9" r="3"/></svg></div>
+          <div><h4>Adres</h4><p>ul. Żyrardowska 1B<br>05-825 Grodzisk Mazowiecki</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+          <div><h4>Telefon</h4><a href="tel:+48605262103">605 262 103</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><h4>Godziny otwarcia</h4><p>Pon–Pt: 8:00–18:00</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="4" width="18" height="16"/><path d="M7 9h10M7 13h6"/></svg></div>
+          <div><h4>Dane firmy</h4><p>NIP: 529-117-86-49</p></div>
+        </div>
+        <a href="tel:+48605262103" class="btn btn-primary">Zadzwoń teraz</a>
+      </div>
+      <div class="contact-map reveal">
+        <iframe title="Mapa dojazdu — ul. Żyrardowska 1B, Grodzisk Mazowiecki" src="https://www.google.com/maps?q=%C5%BByrardowska+1B,+05-825+Grodzisk+Mazowiecki&output=embed" loading="lazy" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="footer-cols">
+      <div>
+        <a href="#" class="logo">
+          <svg viewBox="0 0 40 40" fill="none" stroke="#c69453" stroke-width="2.4" aria-hidden="true"><path d="M5 30 L20 8 L35 30 Z"/><path d="M11 30 V22 M20 30 V16 M29 30 V22"/><path d="M3 34 H37"/></svg>
+          <span class="logo-text"><strong>KAMIŃSKI</strong><small>Stolarstwo</small></span>
+        </a>
+        <p>Stolarnia i skład drewna w Grodzisku Mazowieckim. Meble na wymiar, boazeria, tralki, podłogi, szalówki, styropian i wełna.</p>
+      </div>
+      <div>
+        <h4>Adres</h4>
+        <p>ul. Żyrardowska 1B<br>05-825 Grodzisk Mazowiecki<br>woj. mazowieckie</p>
+      </div>
+      <div>
+        <h4>Godziny otwarcia</h4>
+        <p>Poniedziałek – piątek<br>8:00 – 18:00</p>
+      </div>
+      <div>
+        <h4>Na skróty</h4>
+        <ul>
+          <li><a href="#o-nas">O nas</a></li>
+          <li><a href="#sklad">Skład drewna</a></li>
+          <li><a href="#uslugi">Usługi</a></li>
+          <li><a href="#opinie">Opinie</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul>
+          <li><a href="tel:+48605262103">tel. 605 262 103</a></li>
+          <li>NIP: 529-117-86-49</li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Stolarstwo Hubert Kamiński. Wszelkie prawa zastrzeżone.</p>
+  </footer>
+
+  <a href="#" class="to-top" id="toTop" aria-label="Wróć na górę">↑</a>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const mainNav = document.getElementById('mainNav');
+    navToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
+    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mainNav.classList.remove('open')));
+
+    const header = document.getElementById('siteHeader');
+    const toTop = document.getElementById('toTop');
+    const onScroll = () => {
+      header.classList.toggle('scrolled', window.scrollY > 60);
+      toTop.classList.toggle('show', window.scrollY > 600);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Karuzela opinii
+    (() => {
+      const slider = document.getElementById('reviewSlider');
+      const track = slider.querySelector('.review-track');
+      const slides = [...track.children];
+      let i = 0, timer;
+      const go = n => {
+        i = (n + slides.length) % slides.length;
+        track.style.transform = `translateX(-${i * 100}%)`;
+        slides.forEach((s, k) => s.setAttribute('aria-hidden', k !== i));
+      };
+      const restart = () => {
+        clearInterval(timer);
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => go(i + 1), 7000);
+      };
+      slider.querySelector('.prev').addEventListener('click', () => { go(i - 1); restart(); });
+      slider.querySelector('.next').addEventListener('click', () => { go(i + 1); restart(); });
+      slider.addEventListener('mouseenter', () => clearInterval(timer));
+      slider.addEventListener('mouseleave', restart);
+      slider.addEventListener('keydown', e => {
+        if (e.key === 'ArrowLeft') { go(i - 1); restart(); }
+        if (e.key === 'ArrowRight') { go(i + 1); restart(); }
+      });
+      let x0 = null;
+      track.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', e => {
+        if (x0 === null) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 40) { go(i + (dx < 0 ? 1 : -1)); restart(); }
+        x0 = null;
+      });
+      go(0); restart();
+    })();
+  </script>
+
+</body>
+</html>
