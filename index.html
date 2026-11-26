@@ -104,31 +104,79 @@
   }
   nav.main-nav a:hover { color: var(--color-primary); }
   .nav-cta { display: flex; align-items: center; gap: 1rem; }
-  .nav-toggle { display: none; background: none; border: none; font-size: 1.7rem; cursor: pointer; color: #fff; }
+  .nav-toggle {
+    display: none; position: relative; width: 44px; height: 44px; margin-right: -10px;
+    background: none; border: 0; cursor: pointer; color: #fff;
+  }
+  .nav-toggle span {
+    position: absolute; left: 11px; width: 22px; height: 1.5px; background: currentColor;
+    transition: transform 0.4s cubic-bezier(.65,0,.35,1), opacity 0.25s ease, top 0.4s cubic-bezier(.65,0,.35,1);
+  }
+  .nav-toggle span:nth-child(1) { top: 15px; }
+  .nav-toggle span:nth-child(2) { top: 21.5px; }
+  .nav-toggle span:nth-child(3) { top: 28px; }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { top: 21.5px; transform: rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: scaleX(0.3); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { top: 21.5px; transform: rotate(-45deg); }
+  .nav-toggle:focus-visible { outline: 1px solid var(--color-primary); outline-offset: -4px; }
 
   @media (max-width: 960px) {
-    nav.main-nav { display: none; }
-    nav.main-nav.open {
-      display: block; position: absolute; top: 100%; left: 0; right: 0;
-      background: var(--color-bg-alt); border-bottom: 2px solid var(--color-primary);
-    }
-    nav.main-nav.open ul { flex-direction: column; padding: 1.5rem; gap: 1.2rem; }
     .nav-toggle { display: block; }
     .nav-cta .btn { display: none; }
+
+    /* Panel zaczyna się od samej góry i leży pod logo i przyciskiem — jedna, wspólna szyba */
+    nav.main-nav {
+      position: absolute; top: 0; left: 0; right: 0; z-index: -1;
+      padding-top: 76px;
+      background: rgba(22, 21, 19, 0.62);
+      -webkit-backdrop-filter: blur(16px) saturate(130%);
+      backdrop-filter: blur(16px) saturate(130%);
+      border-bottom: 1px solid rgba(198, 148, 83, 0.3);
+      opacity: 0; visibility: hidden; transform: translateY(-12px);
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(.2,.7,.2,1), visibility 0s linear 0.45s;
+    }
+    nav.main-nav.open {
+      opacity: 1; visibility: visible; transform: none;
+      transition: opacity 0.4s ease, transform 0.45s cubic-bezier(.2,.7,.2,1), visibility 0s;
+    }
+    header.site-header.menu-open, header.site-header.menu-open.scrolled { background: transparent; box-shadow: none; }
+
+    nav.main-nav ul { flex-direction: column; gap: 0; padding: 0.4rem 1.5rem 1.4rem; }
+    nav.main-nav li {
+      opacity: 0; transform: translateY(-6px);
+      transition: opacity 0.3s ease, transform 0.35s ease;
+    }
+    nav.main-nav.open li { opacity: 1; transform: none; }
+    nav.main-nav.open li:nth-child(1) { transition-delay: 0.08s; }
+    nav.main-nav.open li:nth-child(2) { transition-delay: 0.12s; }
+    nav.main-nav.open li:nth-child(3) { transition-delay: 0.16s; }
+    nav.main-nav.open li:nth-child(4) { transition-delay: 0.20s; }
+    nav.main-nav.open li:nth-child(5) { transition-delay: 0.24s; }
+    nav.main-nav a {
+      display: block; padding: 0.95rem 0; font-weight: 500; font-size: 0.78rem; letter-spacing: 0.22em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    nav.main-nav li:last-child a { border-bottom: 0; }
+  }
+  @media (max-width: 960px) and (prefers-reduced-motion: reduce) {
+    nav.main-nav, nav.main-nav li, .nav-toggle span { transition: none !important; }
   }
 
   /* ---------- Hero ---------- */
   .hero {
     position: relative; min-height: 100vh; display: flex; align-items: center; color: #fff;
-    background: linear-gradient(90deg, rgba(20,19,17,0.85) 0%, rgba(20,19,17,0.55) 55%, rgba(20,19,17,0.25) 100%),
+    background: linear-gradient(180deg, rgba(20,19,17,0.72) 0%, rgba(20,19,17,0.62) 55%, rgba(20,19,17,0.88) 100%),
                 url('https://images.unsplash.com/photo-1679797850019-3d0d8659a695?w=1920&q=75&auto=format') center/cover no-repeat;
   }
-  .hero-inner { max-width: var(--max-width); width: 100%; margin: 0 auto; padding: 7rem 1.5rem 4rem; }
-  .hero .eyebrow { color: var(--color-primary); font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.8rem; margin-bottom: 1.2rem; display: block; }
-  .hero h1 { font-size: clamp(2.6rem, 7.5vw, 5.6rem); margin-bottom: 1.4rem; max-width: 900px; }
+  .hero-inner { max-width: var(--max-width); width: 100%; margin: 0 auto; padding: 7rem 1.5rem 7rem; text-align: center; }
+  .hero h1 { font-size: clamp(2.6rem, 7.5vw, 5.6rem); margin: 0 auto 1.4rem; max-width: 900px; }
   .hero h1 span { color: var(--color-primary); }
-  .hero p.tagline { font-size: 1.05rem; margin-bottom: 2.4rem; max-width: 560px; color: #e4e0d9; }
-  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero p.tagline { font-size: 1.05rem; margin: 0 auto 2.4rem; max-width: 600px; color: #e4e0d9; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+  .hero-address {
+    position: absolute; left: 0; right: 0; bottom: 2.2rem; padding: 0 1.5rem; text-align: center;
+    color: var(--color-primary); font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; font-size: 0.75rem;
+  }
 
   /* ---------- Feature strip ---------- */
   .features { background: var(--color-bg-alt); padding: 0 1.5rem; }
@@ -336,7 +384,7 @@
       </nav>
       <div class="nav-cta">
         <a href="tel:+48605262103" class="btn btn-primary">605 262 103</a>
-        <button class="nav-toggle" id="navToggle" aria-label="Otwórz menu">☰</button>
+        <button class="nav-toggle" id="navToggle" aria-label="Otwórz menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
       </div>
     </div>
   </header>
@@ -344,7 +392,6 @@
   <!-- ============ HERO ============ -->
   <section class="hero">
     <div class="hero-inner">
-      <span class="eyebrow">Grodzisk Mazowiecki · ul. Żyrardowska 1B</span>
       <h1>Stolarnia <br>i <span>skład drewna</span></h1>
       <p class="tagline">Meble na wymiar, schody i zabudowy wykonywane z dokładnością co do milimetra — oraz boazeria, tralki, podłogi i szalówki z suchego drewna, przygotowywane na zamówienie.</p>
       <div class="hero-actions">
@@ -352,6 +399,7 @@
         <a href="tel:+48605262103" class="btn btn-outline">Zadzwoń: 605 262 103</a>
       </div>
     </div>
+    <span class="hero-address">Grodzisk Mazowiecki · ul. Żyrardowska 1B</span>
   </section>
 
   <!-- ============ ATUTY ============ -->
@@ -646,10 +694,19 @@
   <script>
     const navToggle = document.getElementById('navToggle');
     const mainNav = document.getElementById('mainNav');
-    navToggle.addEventListener('click', () => mainNav.classList.toggle('open'));
-    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mainNav.classList.remove('open')));
-
     const header = document.getElementById('siteHeader');
+    const setMenu = open => {
+      mainNav.classList.toggle('open', open);
+      header.classList.toggle('menu-open', open);
+      navToggle.setAttribute('aria-expanded', open);
+      navToggle.setAttribute('aria-label', open ? 'Zamknij menu' : 'Otwórz menu');
+    };
+    navToggle.addEventListener('click', () => setMenu(!mainNav.classList.contains('open')));
+    mainNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('click', e => { if (!header.contains(e.target)) setMenu(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+    matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+
     const toTop = document.getElementById('toTop');
     const onScroll = () => {
       header.classList.toggle('scrolled', window.scrollY > 60);
